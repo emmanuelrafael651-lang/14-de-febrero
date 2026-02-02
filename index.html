@@ -1,0 +1,192 @@
+<<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi 14 de febrero</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(-45deg, #ffc1cc, #ffb6b9, #ff9aa2, #ffccd5);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+        text-align: center;
+    }
+
+    @keyframes gradient {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .container {
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 10;
+        width: 380px;
+    }
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+        color: #ff4b8b;
+    }
+
+    p {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    button {
+        font-size: 1.2em;
+        padding: 10px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.2s, background-color 0.2s;
+        position: relative;
+    }
+
+    #nextBtn {
+        background-color: #ff4b8b;
+        color: white;
+    }
+
+    #yesBtn {
+        background-color: #ff4b8b;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #ff7bb3;
+        color: white;
+    }
+
+    #message {
+        font-size: 1.3em;
+        margin-top: 20px;
+        font-weight: bold;
+        color: #ff4b8b;
+    }
+
+    .heart {
+        position: absolute;
+        color: #ff4b8b;
+        font-size: 24px;
+        pointer-events: none;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        0% {transform: translateY(-50px) scale(0); opacity: 0;}
+        10% {transform: scale(1); opacity: 1;}
+        100% {transform: translateY(110vh) rotate(360deg); opacity: 0;}
+    }
+
+    .signature {
+        margin-top: 20px;
+        font-size: 0.9em;
+        color: #ff4b8b;
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+<div class="container" id="container">
+    <h1 id="title">💖 Hola mi amor 💖</h1>
+    <p id="text">Bienvenida, quería hacerte una pequeña pregunta...</p>
+    <button id="nextBtn">Siguiente</button>
+    <div class="signature">by Rafael Emmanuel</div>
+</div>
+
+<script>
+const container = document.getElementById('container');
+const title = document.getElementById('title');
+const text = document.getElementById('text');
+const nextBtn = document.getElementById('nextBtn');
+
+let step = 0;
+
+// Función para crear corazones
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+    heart.textContent = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+
+nextBtn.addEventListener('click', () => {
+    step++;
+    if(step === 1) {
+        title.textContent = "💌 Solo quería decirte algo 💌";
+        text.textContent = "Cada día contigo es especial, tu sonrisa ilumina todo a mi alrededor y me hace feliz.";
+    } else if(step === 2) {
+        title.textContent = "🌸 Me encanta compartir contigo 🌸";
+        text.textContent = "Los pequeños momentos que pasamos juntos se vuelven recuerdos inolvidables que guardo en mi corazón.";
+    } else if(step === 3) {
+        title.textContent = "💭 Pienso en ti 💭";
+        text.textContent = "Desde que te conocí, cada día me sorprendes y haces que quiera ser mejor para ti.";
+    } else if(step === 4) {
+        title.textContent = "✨ Se acerca el 14 de febrero ✨";
+        text.textContent = "Y quería preguntarte algo muy especial... ¿estás lista para descubrirlo?";
+    } else if(step === 5) {
+        // Pregunta final
+        title.textContent = "💖 ¿Quieres ser mi 14 de febrero? 💖";
+        text.textContent = "";
+        nextBtn.style.display = "none";
+
+        // Crear botones Sí/No
+        const yesBtn = document.createElement('button');
+        yesBtn.id = "yesBtn";
+        yesBtn.textContent = "Sí";
+
+        const noBtn = document.createElement('button');
+        noBtn.id = "noBtn";
+        noBtn.textContent = "No";
+
+        container.appendChild(yesBtn);
+        container.appendChild(noBtn);
+
+        const message = document.createElement('p');
+        message.id = "message";
+        container.appendChild(message);
+
+        // Botón Sí
+        yesBtn.addEventListener('click', () => {
+            message.textContent = "¡Espero con ansias verte ese día para ir a cenar! ❤️";
+            document.body.style.background = "linear-gradient(-45deg, #ff4b8b, #ff9aa2, #ffb6b9, #ffc1cc)";
+            setInterval(createHeart, 200);
+            yesBtn.style.transform = "scale(1.2)";
+            setTimeout(() => yesBtn.style.transform = "scale(1)", 500);
+        });
+
+        // Botón No travieso
+        noBtn.addEventListener('mousemove', () => {
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 100 - 50;
+            const scale = Math.random() * 0.5 + 0.7;
+            noBtn.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+        });
+
+        noBtn.addEventListener('mouseleave', () => {
+            noBtn.style.transform = 'translate(0,0) scale(1)';
+        });
+    }
+});
+</script>
+</body>
+</html>
